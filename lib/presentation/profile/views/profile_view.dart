@@ -7,6 +7,7 @@ import 'widgets/edit_profile_modal.dart';
 import 'widgets/endorsed_skills_section.dart';
 import 'widgets/experience_timeline.dart';
 import 'widgets/profile_header.dart';
+import '../widgets/portfolio_gallery.dart';
 import 'widgets/recruiter_analytics_card.dart';
 import 'widgets/skills_cloud.dart';
 
@@ -60,6 +61,7 @@ class ProfileView extends StatelessWidget {
           RecruiterAnalyticsCard(profile: profile),
           SkillsCloud(skills: profile.skills),
           const EndorsedSkillsSection(),
+          const PortfolioGallery(),
           ExperienceTimeline(
             experiences: profile.experiences,
             projects: profile.projects,
@@ -96,6 +98,7 @@ class ProfileView extends StatelessWidget {
             child: Column(
               children: [
                 RecruiterAnalyticsCard(profile: profile),
+                const PortfolioGallery(),
                 ExperienceTimeline(
                   experiences: profile.experiences,
                   projects: profile.projects,

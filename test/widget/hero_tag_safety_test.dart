@@ -15,6 +15,7 @@ import 'package:open_pro/presentation/jobs/viewmodels/application_pipeline_viewm
 import 'package:open_pro/presentation/messages/viewmodels/inmail_viewmodel.dart';
 import 'package:open_pro/presentation/notifications/viewmodels/notifications_viewmodel.dart';
 import 'package:open_pro/presentation/profile/viewmodels/debug_settings_viewmodel.dart';
+import 'package:open_pro/presentation/profile/viewmodels/portfolio_viewmodel.dart';
 import 'package:open_pro/presentation/profile/viewmodels/profile_viewmodel.dart';
 import 'package:open_pro/presentation/social_feed/viewmodels/social_feed_viewmodel.dart';
 import 'package:provider/provider.dart';
@@ -54,6 +55,10 @@ void main() {
         ),
         ChangeNotifierProvider(
           create: (_) => ProfileViewModel(repository: mockProfileRepo),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              PortfolioViewModel(repository: MockPortfolioRepository()),
         ),
         ChangeNotifierProvider(
           create: (_) => InmailViewModel(repository: MockInmailRepository()),

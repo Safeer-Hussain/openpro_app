@@ -13,6 +13,7 @@ import '../../data/repositories/community_repository.dart';
 import '../../data/repositories/inmail_repository.dart';
 import '../../data/repositories/job_repository.dart';
 import '../../data/repositories/notification_repository.dart';
+import '../../data/repositories/portfolio_repository.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../data/repositories/skill_repository.dart';
 import '../../data/repositories/social_repository.dart';
@@ -66,6 +67,9 @@ Future<void> setupServiceLocator() async {
 
   final applicationRepo = ApplicationRepository(database: database);
   sl.registerSingleton<ApplicationRepository>(applicationRepo);
+
+  final portfolioRepo = PortfolioRepository(database: database);
+  sl.registerSingleton<PortfolioRepository>(portfolioRepo);
 
   final aiRepo = AiAssistantRepository(
     database: database,

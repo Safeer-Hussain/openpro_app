@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:open_pro/core/theme/app_theme.dart';
 import 'package:open_pro/core/theme/theme_provider.dart';
+import 'package:open_pro/presentation/profile/viewmodels/portfolio_viewmodel.dart';
 import 'package:open_pro/presentation/profile/viewmodels/profile_viewmodel.dart';
 import 'package:open_pro/presentation/profile/views/profile_view.dart';
 import 'package:open_pro/presentation/profile/views/widgets/recruiter_analytics_card.dart';
@@ -23,12 +24,16 @@ void main() {
       final profileViewModel = ProfileViewModel(
         repository: MockProfileRepository(),
       );
+      final portfolioViewModel = PortfolioViewModel(
+        repository: MockPortfolioRepository(),
+      );
 
       await tester.pumpWidget(
         MultiProvider(
           providers: [
             ChangeNotifierProvider.value(value: themeProvider),
             ChangeNotifierProvider.value(value: profileViewModel),
+            ChangeNotifierProvider.value(value: portfolioViewModel),
           ],
           child: Consumer<ThemeProvider>(
             builder: (context, tp, _) {

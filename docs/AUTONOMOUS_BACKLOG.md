@@ -106,7 +106,7 @@ The engineering assistant shall:
   - Unit tests simulating offline-to-online transition in `test/unit/offline_sync_queue_test.dart`.
 
 ### Sprint 10: Technical Portfolio Media Gallery
-- [ ] **Task Definition:** Allow users to showcase visual portfolio items (architecture diagrams, system designs, GitHub repositories) on their profile.
+- [x] **Task Definition:** Allow users to showcase visual portfolio items (architecture diagrams, system designs, GitHub repositories) on their profile.
 - **Scope:** `lib/domain/entities/portfolio_project.dart`, `lib/presentation/profile/widgets/portfolio_gallery.dart`.
 - **Acceptance Criteria:**
   - Grid view of project cards with title, description, tech stack tags, and repository link.

@@ -17,6 +17,7 @@ import 'package:open_pro/domain/entities/group_entity.dart';
 import 'package:open_pro/domain/entities/inmail_message.dart';
 import 'package:open_pro/domain/entities/job_application_entity.dart';
 import 'package:open_pro/domain/entities/job_entity.dart';
+import 'package:open_pro/domain/entities/portfolio_project.dart';
 import 'package:open_pro/domain/entities/post_entity.dart';
 import 'package:open_pro/domain/entities/skill_endorsement.dart';
 import 'package:open_pro/domain/entities/story_entity.dart';
@@ -25,6 +26,7 @@ import 'package:open_pro/domain/entities/user_profile_entity.dart';
 import 'package:open_pro/domain/repositories/application_repository_interface.dart';
 import 'package:open_pro/domain/repositories/inmail_repository_interface.dart';
 import 'package:open_pro/domain/repositories/notification_repository_interface.dart';
+import 'package:open_pro/domain/repositories/portfolio_repository_interface.dart';
 
 class MockJobRepository extends JobRepository {
   List<JobEntity> inMemoryJobs;
@@ -1065,5 +1067,81 @@ class MockOfflineSyncQueue implements OfflineSyncQueueInterface {
   @override
   Future<void> clearAll() async {
     inMemoryQueue.clear();
+  }
+}
+
+class MockPortfolioRepository implements PortfolioRepositoryInterface {
+  List<PortfolioProject> inMemoryProjects;
+
+  MockPortfolioRepository({List<PortfolioProject>? projects})
+    : inMemoryProjects =
+          projects ??
+          [
+            PortfolioProject(
+              id: 'mock_port_1',
+              userId: AppConstants.defaultUserId,
+              title: 'OpenPro Edge-AI Graph Architecture',
+              description: 'Clean Architecture mobile platform backed by SQLite WAL persistence and offline queue replay.',
+              category: PortfolioCategory.architecture,
+              techStack: const ['Flutter', 'Dart', 'Provider', 'SQLite WAL'],
+              repositoryUrl: 'https://github.com/Safeer-Hussain/openpro_app',
+              liveDemoUrl: 'https://openpro.dev/architecture',
+              architectureSummary: 'Unidirectional MVVM state flow across modular feature boundaries.',
+              architectureNodes: const [
+                'Adaptive UI',
+                'Provider VM',
+                'Domain Layer',
+                'SQLite WAL',
+              ],
+              mediaAsset: '',
+              impactMetric: '120 FPS UI',
+              starsCount: 420,
+              createdAt: DateTime.now().subtract(const Duration(days: 2)),
+            ),
+            PortfolioProject(
+              id: 'mock_port_2',
+              userId: AppConstants.defaultUserId,
+              title: 'Neural Talent Vector Matcher',
+              description: 'On-device semantic matching pipeline scoring candidate skills against job graphs.',
+              category: PortfolioCategory.aiEngine,
+              techStack: const ['Dart Isolates', 'Vector Scoring', 'TF-IDF'],
+              repositoryUrl: 'https://github.com/Safeer-Hussain/neural-matcher',
+              liveDemoUrl: 'https://openpro.dev/matcher',
+              architectureSummary: 'Isolate worker pool executing token normalization and ranking.',
+              architectureNodes: const [
+                'Resume AST',
+                'Tokenizer',
+                'Matrix',
+                'Ranker',
+              ],
+              mediaAsset: '',
+              impactMetric: '98% Precision',
+              starsCount: 315,
+              createdAt: DateTime.now().subtract(const Duration(days: 5)),
+            ),
+          ];
+
+  @override
+  Future<List<PortfolioProject>> getProjects({String? userId}) async {
+    if (userId != null && userId.isNotEmpty) {
+      return inMemoryProjects.where((p) => p.userId == userId).toList();
+    }
+    return List<PortfolioProject>.from(inMemoryProjects);
+  }
+
+  @override
+  Future<PortfolioProject> saveProject(PortfolioProject project) async {
+    final index = inMemoryProjects.indexWhere((p) => p.id == project.id);
+    if (index != -1) {
+      inMemoryProjects[index] = project;
+    } else {
+      inMemoryProjects.insert(0, project);
+    }
+    return project;
+  }
+
+  @override
+  Future<void> deleteProject(String projectId) async {
+    inMemoryProjects.removeWhere((p) => p.id == projectId);
   }
 }

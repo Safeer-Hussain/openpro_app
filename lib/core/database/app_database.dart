@@ -142,6 +142,25 @@ class AppDatabase {
       )
     ''');
 
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS ${DatabaseTables.portfolioProjects} (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        category TEXT NOT NULL,
+        tech_stack TEXT NOT NULL,
+        repository_url TEXT NOT NULL,
+        live_demo_url TEXT NOT NULL,
+        architecture_summary TEXT NOT NULL,
+        architecture_nodes TEXT NOT NULL,
+        media_asset TEXT NOT NULL,
+        impact_metric TEXT NOT NULL,
+        stars_count INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL
+      )
+    ''');
+
     final countResult = await db.rawQuery(
       'SELECT COUNT(*) as count FROM ${DatabaseTables.skillEndorsements}',
     );
@@ -180,6 +199,16 @@ class AppDatabase {
         : 0;
     if (notifCount == 0) {
       await _seedNotifications(db);
+    }
+
+    final portfolioCountResult = await db.rawQuery(
+      'SELECT COUNT(*) as count FROM ${DatabaseTables.portfolioProjects}',
+    );
+    final portfolioCount = portfolioCountResult.isNotEmpty
+        ? (portfolioCountResult.first['count'] as int? ?? 0)
+        : 0;
+    if (portfolioCount == 0) {
+      await _seedPortfolioProjects(db);
     }
   }
 
@@ -1245,6 +1274,121 @@ Selector<JobFeedProvider, bool>(
     }
   }
 
+  Future<void> _seedPortfolioProjects(Database db) async {
+    final now = DateTime.now();
+    final items = [
+      {
+        'id': 'port_1',
+        'user_id': AppConstants.defaultUserId,
+        'title': 'OpenPro Edge-AI Graph Architecture',
+        'description': 'Clean Architecture multi-tenant mobile engine combining SQLite WAL persistence, Provider reactive stores, and offline mutation replay at 120 FPS.',
+        'category': 'architecture',
+        'tech_stack': jsonEncode([
+          'Flutter',
+          'Dart',
+          'Provider',
+          'SQLite WAL',
+          'Clean Arch',
+        ]),
+        'repository_url': 'https://github.com/Safeer-Hussain/openpro_app',
+        'live_demo_url': 'https://openpro.dev/architecture',
+        'architecture_summary': 'Unidirectional MVVM state flow backed by local SQLite repositories and deterministic mock fault injection.',
+        'architecture_nodes': jsonEncode([
+          'Adaptive UI',
+          'Provider VM',
+          'Domain Layer',
+          'SQLite WAL',
+        ]),
+        'media_asset': AssetPaths.flutterArchitectsCover,
+        'impact_metric': '120 FPS UI',
+        'stars_count': 420,
+        'created_at': now.subtract(const Duration(days: 2)).toIso8601String(),
+      },
+      {
+        'id': 'port_2',
+        'user_id': AppConstants.defaultUserId,
+        'title': 'Neural Talent Vector Matcher',
+        'description': 'On-device semantic matching pipeline scoring candidate competencies against enterprise job graphs with sub-millisecond inference latency.',
+        'category': 'aiEngine',
+        'tech_stack': jsonEncode([
+          'Dart Isolates',
+          'Vector Scoring',
+          'TF-IDF',
+          'Testing',
+        ]),
+        'repository_url': 'https://github.com/Safeer-Hussain/neural-matcher',
+        'live_demo_url': 'https://openpro.dev/matcher',
+        'architecture_summary': 'Concurrent isolate worker pool executing token normalization, weight projection, and deterministic percentile calibration.',
+        'architecture_nodes': jsonEncode([
+          'Resume AST',
+          'Tokenizer',
+          'Vector Matrix',
+          'Match Ranker',
+        ]),
+        'media_asset': AssetPaths.aiLlmCover,
+        'impact_metric': '98% Precision',
+        'stars_count': 315,
+        'created_at': now.subtract(const Duration(days: 6)).toIso8601String(),
+      },
+      {
+        'id': 'port_3',
+        'user_id': AppConstants.defaultUserId,
+        'title': 'Zero-Downtime Offline Sync Pipeline',
+        'description': 'Resilient FIFO mutation queue capturing offline social interactions and job applications with automatic connectivity restore dispatch.',
+        'category': 'mobileApp',
+        'tech_stack': jsonEncode([
+          'Connectivity+',
+          'SQLite Queue',
+          'Retry Backoff',
+          'get_it',
+        ]),
+        'repository_url': 'https://github.com/Safeer-Hussain/offline-sync-core',
+        'live_demo_url': 'https://openpro.dev/sync-engine',
+        'architecture_summary': 'Durable persistent outbox pattern listening to network telemetry streams and dispatching idempotent payloads in strict order.',
+        'architecture_nodes': jsonEncode([
+          'Action Capture',
+          'SQLite Outbox',
+          'Network Watch',
+          'Cloud Replay',
+        ]),
+        'media_asset': AssetPaths.cloudDevopsCover,
+        'impact_metric': '99.98% Sync',
+        'stars_count': 280,
+        'created_at': now.subtract(const Duration(days: 10)).toIso8601String(),
+      },
+      {
+        'id': 'port_4',
+        'user_id': AppConstants.defaultUserId,
+        'title': 'FinTech Ledger Cryptographic SDK',
+        'description': 'Open-source high-throughput ledger client featuring EdDSA signature verification, tamper-evident hash chains, and encrypted audit storage.',
+        'category': 'openSource',
+        'tech_stack': jsonEncode(['Dart FFI', 'EdDSA', 'SHA-256', 'CI/CD']),
+        'repository_url':
+            'https://github.com/Safeer-Hussain/fintech-ledger-sdk',
+        'live_demo_url': 'https://pub.dev',
+        'architecture_summary': 'Zero-copy FFI bridge invoking native cryptographic primitives with deterministic replay verification for regulated financial flows.',
+        'architecture_nodes': jsonEncode([
+          'Key Vault',
+          'EdDSA Signer',
+          'Hash Chain',
+          'Audit Ledger',
+        ]),
+        'media_asset': AssetPaths.fintechLeadersCover,
+        'impact_metric': '1.4k Stars',
+        'stars_count': 1420,
+        'created_at': now.subtract(const Duration(days: 15)).toIso8601String(),
+      },
+    ];
+
+    for (final item in items) {
+      await db.insert(
+        DatabaseTables.portfolioProjects,
+        item,
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+  }
+
   Future<void> resetDatabase() async {
     final db = await database;
     await db.delete(DatabaseTables.jobs);
@@ -1262,6 +1406,8 @@ Selector<JobFeedProvider, bool>(
     await db.delete(DatabaseTables.inmailMessages);
     await db.delete(DatabaseTables.notifications);
     await db.delete(DatabaseTables.syncQueue);
+    await db.delete(DatabaseTables.portfolioProjects);
     await _seedInitialData(db);
+    await _ensureTables(db);
   }
 }
