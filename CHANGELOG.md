@@ -2,6 +2,15 @@
 
 All notable changes to OpenPro will be documented in this file.
 
+## [1.0.2+3] - 2026-11-30
+
+### Added
+- **Technical Portfolio Media Gallery (Sprint 10):**
+  - Added `PortfolioProject` domain entity, `PortfolioCategory` classification, and `PortfolioRepositoryInterface` / `PortfolioRepository` backed by SQLite `portfolio_projects` table.
+  - Built `PortfolioViewModel` supporting category filtering, immutable state updates, URL validation, and full CRUD persistence.
+  - Implemented responsive `PortfolioGallery` grid (`mainAxisExtent: 236`), interactive `PortfolioArchitectureDiagram` vector layer visualizer, `PortfolioProjectDetailModal`, and validated Add/Edit form modal (`PortfolioProjectFormModal`) integrated into `ProfileView`.
+  - Added full unit and widget test suites in `test/unit/portfolio_viewmodel_test.dart` and `test/widget/portfolio_gallery_test.dart`.
+
 ## [1.0.1+2] - 2026-11-18
 
 ### Added
