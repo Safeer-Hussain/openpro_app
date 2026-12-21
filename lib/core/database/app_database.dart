@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import '../../domain/entities/company_scorecard.dart';
 import '../constants/app_constants.dart';
 import '../constants/asset_paths.dart';
 import 'database_tables.dart';
@@ -161,6 +162,26 @@ class AppDatabase {
       )
     ''');
 
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS ${DatabaseTables.companyScorecards} (
+        id TEXT PRIMARY KEY,
+        company_name TEXT NOT NULL,
+        industry TEXT NOT NULL,
+        verified_review_count INTEGER NOT NULL DEFAULT 0,
+        compensation_satisfaction REAL NOT NULL DEFAULT 4.0,
+        engineering_velocity REAL NOT NULL DEFAULT 4.0,
+        mentorship REAL NOT NULL DEFAULT 4.0,
+        work_life_balance REAL NOT NULL DEFAULT 4.0,
+        tech_stack_modernity REAL NOT NULL DEFAULT 4.0,
+        remote_flexibility REAL NOT NULL DEFAULT 4.0,
+        recommend_percent INTEGER NOT NULL DEFAULT 85,
+        ceo_approval_percent INTEGER NOT NULL DEFAULT 90,
+        culture_highlights TEXT NOT NULL,
+        reviews TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+
     final countResult = await db.rawQuery(
       'SELECT COUNT(*) as count FROM ${DatabaseTables.skillEndorsements}',
     );
@@ -209,6 +230,16 @@ class AppDatabase {
         : 0;
     if (portfolioCount == 0) {
       await _seedPortfolioProjects(db);
+    }
+
+    final scorecardCountResult = await db.rawQuery(
+      'SELECT COUNT(*) as count FROM ${DatabaseTables.companyScorecards}',
+    );
+    final scorecardCount = scorecardCountResult.isNotEmpty
+        ? (scorecardCountResult.first['count'] as int? ?? 0)
+        : 0;
+    if (scorecardCount == 0) {
+      await _seedCompanyScorecards(db);
     }
   }
 
@@ -1389,6 +1420,24 @@ Selector<JobFeedProvider, bool>(
     }
   }
 
+  Future<void> _seedCompanyScorecards(Database db) async {
+    const companies = [
+      'CloudScale Global',
+      'QuantumAI Labs',
+      'FinTech Prime',
+      'CyberCore Infrastructure',
+      'HealthFlow Telehealth',
+    ];
+    for (final company in companies) {
+      final scorecard = CompanyScorecard.forCompany(company);
+      await db.insert(
+        DatabaseTables.companyScorecards,
+        scorecard.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+  }
+
   Future<void> resetDatabase() async {
     final db = await database;
     await db.delete(DatabaseTables.jobs);
@@ -1407,6 +1456,7 @@ Selector<JobFeedProvider, bool>(
     await db.delete(DatabaseTables.notifications);
     await db.delete(DatabaseTables.syncQueue);
     await db.delete(DatabaseTables.portfolioProjects);
+    await db.delete(DatabaseTables.companyScorecards);
     await _seedInitialData(db);
     await _ensureTables(db);
   }

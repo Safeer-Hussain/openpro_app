@@ -115,7 +115,7 @@ The engineering assistant shall:
   - Unit and widget tests in `test/widget/portfolio_gallery_test.dart`.
 
 ### Sprint 11: Company Culture and Review Scorecard
-- [ ] **Task Definition:** Add an authentic company insights scorecard to job details showing verified employee ratings for engineering culture, work-life balance, and compensation.
+- [x] **Task Definition:** Add an authentic company insights scorecard to job details showing verified employee ratings for engineering culture, work-life balance, and compensation.
 - **Scope:** `lib/domain/entities/company_scorecard.dart`, `lib/presentation/jobs/widgets/company_scorecard_view.dart`.
 - **Acceptance Criteria:**
   - Visual breakdown of 5 core dimensions: Engineering Velocity, Mentorship, Work-Life Balance, Tech Stack Modernity, Remote Flexibility.

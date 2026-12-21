@@ -2,6 +2,16 @@
 
 All notable changes to OpenPro will be documented in this file.
 
+## [1.0.3+4] - 2026-12-21
+
+### Added
+- **Company Culture and Review Scorecard (Sprint 11):**
+  - Added `CompanyScorecard`, `DimensionRating`, `VerifiedEmployeeReview`, and `ScorecardDimension` domain models covering Engineering Velocity, Mentorship, Work-Life Balance, Tech Stack Modernity, and Remote Flexibility alongside Compensation Satisfaction and Leadership metrics.
+  - Added SQLite persistence (`company_scorecards` table), seeded enterprise company benchmarks, and `ScorecardRepository` / `ScorecardRepositoryInterface` supporting weighted review aggregation.
+  - Implemented `CompanyScorecardViewModel` registered via `get_it` and `MultiProvider`.
+  - Built `CompanyScorecardView` (5-point ratings rendered with `LinearProgressIndicator` bars, verified employee review feed, `CompanyScorecardModal`, and validated `SubmitCompanyReviewModal`) wired into `JobCard` and `JobFeedView` landscape detail panes.
+  - Added comprehensive unit and widget tests in `test/unit/company_scorecard_test.dart` and `test/widget/company_scorecard_view_test.dart`.
+
 ## [1.0.2+3] - 2026-11-30
 
 ### Added

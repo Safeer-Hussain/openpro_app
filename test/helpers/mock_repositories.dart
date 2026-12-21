@@ -12,6 +12,7 @@ import 'package:open_pro/data/repositories/social_repository.dart';
 import 'package:open_pro/domain/entities/app_notification_entity.dart';
 import 'package:open_pro/domain/entities/chat_message_entity.dart';
 import 'package:open_pro/domain/entities/comment_entity.dart';
+import 'package:open_pro/domain/entities/company_scorecard.dart';
 import 'package:open_pro/domain/entities/event_entity.dart';
 import 'package:open_pro/domain/entities/group_entity.dart';
 import 'package:open_pro/domain/entities/inmail_message.dart';
@@ -27,6 +28,7 @@ import 'package:open_pro/domain/repositories/application_repository_interface.da
 import 'package:open_pro/domain/repositories/inmail_repository_interface.dart';
 import 'package:open_pro/domain/repositories/notification_repository_interface.dart';
 import 'package:open_pro/domain/repositories/portfolio_repository_interface.dart';
+import 'package:open_pro/domain/repositories/scorecard_repository_interface.dart';
 
 class MockJobRepository extends JobRepository {
   List<JobEntity> inMemoryJobs;
@@ -1143,5 +1145,77 @@ class MockPortfolioRepository implements PortfolioRepositoryInterface {
   @override
   Future<void> deleteProject(String projectId) async {
     inMemoryProjects.removeWhere((p) => p.id == projectId);
+  }
+}
+
+class MockScorecardRepository implements ScorecardRepositoryInterface {
+  final Map<String, CompanyScorecard> inMemoryScorecards;
+  bool shouldThrowOnSubmit;
+
+  MockScorecardRepository({
+    List<CompanyScorecard>? scorecards,
+    this.shouldThrowOnSubmit = false,
+  }) : inMemoryScorecards = {
+         for (final s
+             in (scorecards ??
+                 [
+                   CompanyScorecard.forCompany('CloudScale Global'),
+                   CompanyScorecard.forCompany('QuantumAI Labs'),
+                   CompanyScorecard.forCompany('FinTech Prime'),
+                 ]))
+           s.companyName.toLowerCase().trim(): s,
+       };
+
+  @override
+  Future<List<CompanyScorecard>> getAllScorecards() async {
+    return List<CompanyScorecard>.from(inMemoryScorecards.values);
+  }
+
+  @override
+  Future<CompanyScorecard?> getScorecardForCompany(String companyName) async {
+    final key = companyName.toLowerCase().trim();
+    return inMemoryScorecards[key] ?? CompanyScorecard.forCompany(companyName);
+  }
+
+  @override
+  Future<CompanyScorecard> saveScorecard(CompanyScorecard scorecard) async {
+    final key = scorecard.companyName.toLowerCase().trim();
+    inMemoryScorecards[key] = scorecard;
+    return scorecard;
+  }
+
+  @override
+  Future<CompanyScorecard> submitReview({
+    required String companyName,
+    required String reviewerRole,
+    required String tenureLabel,
+    required double velocityRating,
+    required double mentorshipRating,
+    required double workLifeRating,
+    required double techStackRating,
+    required double remoteRating,
+    required double compensationRating,
+    required String pros,
+    required String tradeoffs,
+  }) async {
+    if (shouldThrowOnSubmit) {
+      throw StateError('Simulated SQLite persistence failure');
+    }
+    final existing =
+        (await getScorecardForCompany(companyName)) ??
+        CompanyScorecard.forCompany(companyName);
+    final updated = existing.withAddedReview(
+      reviewerRole: reviewerRole,
+      tenureLabel: tenureLabel,
+      velocityRating: velocityRating,
+      mentorshipRating: mentorshipRating,
+      workLifeRating: workLifeRating,
+      techStackRating: techStackRating,
+      remoteRating: remoteRating,
+      compensationRating: compensationRating,
+      pros: pros,
+      tradeoffs: tradeoffs,
+    );
+    return saveScorecard(updated);
   }
 }

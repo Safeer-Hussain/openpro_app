@@ -16,11 +16,13 @@ import 'data/repositories/job_repository.dart';
 import 'data/repositories/notification_repository.dart';
 import 'data/repositories/portfolio_repository.dart';
 import 'data/repositories/profile_repository.dart';
+import 'data/repositories/scorecard_repository.dart';
 import 'data/repositories/social_repository.dart';
 import 'presentation/ai_assistant/viewmodels/ai_assistant_viewmodel.dart';
 import 'presentation/community/viewmodels/community_viewmodel.dart';
 import 'presentation/job_feed/viewmodels/job_feed_viewmodel.dart';
 import 'presentation/jobs/viewmodels/application_pipeline_viewmodel.dart';
+import 'presentation/jobs/viewmodels/company_scorecard_viewmodel.dart';
 import 'presentation/messages/viewmodels/inmail_viewmodel.dart';
 import 'presentation/notifications/viewmodels/notifications_viewmodel.dart';
 import 'presentation/profile/viewmodels/debug_settings_viewmodel.dart';
@@ -77,6 +79,10 @@ class OpenProApp extends StatelessWidget {
           create: (_) => ApplicationPipelineViewModel(
             repository: sl<ApplicationRepository>(),
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              CompanyScorecardViewModel(repository: sl<ScorecardRepository>()),
         ),
         ChangeNotifierProvider(create: (_) => sl<SyncManager>()),
         ChangeNotifierProvider(

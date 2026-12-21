@@ -15,4 +15,5 @@ class DatabaseTables {
   static const String notifications = 'notifications';
   static const String syncQueue = 'sync_queue';
   static const String portfolioProjects = 'portfolio_projects';
+  static const String companyScorecards = 'company_scorecards';
 }

@@ -12,6 +12,7 @@ import 'package:open_pro/presentation/ai_assistant/viewmodels/ai_assistant_viewm
 import 'package:open_pro/presentation/community/viewmodels/community_viewmodel.dart';
 import 'package:open_pro/presentation/job_feed/viewmodels/job_feed_viewmodel.dart';
 import 'package:open_pro/presentation/jobs/viewmodels/application_pipeline_viewmodel.dart';
+import 'package:open_pro/presentation/jobs/viewmodels/company_scorecard_viewmodel.dart';
 import 'package:open_pro/presentation/messages/viewmodels/inmail_viewmodel.dart';
 import 'package:open_pro/presentation/notifications/viewmodels/notifications_viewmodel.dart';
 import 'package:open_pro/presentation/profile/viewmodels/debug_settings_viewmodel.dart';
@@ -70,6 +71,10 @@ void main() {
           create: (_) => ApplicationPipelineViewModel(
             repository: MockApplicationRepository(),
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              CompanyScorecardViewModel(repository: MockScorecardRepository()),
         ),
         ChangeNotifierProvider(
           create: (_) => SyncManager(queue: MockOfflineSyncQueue()),

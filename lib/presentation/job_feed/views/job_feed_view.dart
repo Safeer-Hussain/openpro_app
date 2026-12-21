@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../../core/utils/app_feedback.dart';
 import '../../jobs/widgets/application_pipeline_view.dart';
+import '../../jobs/widgets/company_scorecard_view.dart';
 import '../viewmodels/job_feed_viewmodel.dart';
 import 'widgets/job_card.dart';
 
@@ -156,7 +157,20 @@ class JobFeedView extends StatelessWidget {
                         horizontal: 16,
                         vertical: 12,
                       ),
-                      child: JobCard(job: selectedJob),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          JobCard(job: selectedJob),
+                          CompanyScorecardView(
+                            job: selectedJob,
+                            companyName: selectedJob.company,
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 6,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
             ),
           ],

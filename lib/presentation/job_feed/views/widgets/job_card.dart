@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../domain/entities/company_scorecard.dart';
 import '../../../../domain/entities/job_entity.dart';
+import '../../../jobs/viewmodels/company_scorecard_viewmodel.dart';
+import '../../../jobs/widgets/company_scorecard_view.dart';
 import '../../viewmodels/job_feed_viewmodel.dart';
 import 'match_score_ring.dart';
 import 'share_job_sheet.dart';
@@ -149,8 +152,18 @@ class JobCard extends StatelessWidget {
     );
   }
 
+  CompanyScorecard _resolveCompanyScorecard(BuildContext context) {
+    try {
+      final scorecardVm = Provider.of<CompanyScorecardViewModel>(context);
+      return scorecardVm.scorecardFor(job.company);
+    } on ProviderNotFoundException {
+      return CompanyScorecard.forCompany(job.company);
+    }
+  }
+
   Widget _buildExpandedCard(BuildContext context, ColorScheme colorScheme) {
     final vm = context.read<JobFeedViewModel>();
+    final scorecard = _resolveCompanyScorecard(context);
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -360,6 +373,81 @@ class JobCard extends StatelessWidget {
                 ),
                 _buildStatusBadge(context, job.applicationStatus, colorScheme),
               ],
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          // Company Culture & Compensation Insights Scorecard Strip
+          Material(
+            color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+              key: Key('company_insights_trigger_${job.id}'),
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => CompanyScorecardModal.show(context, job: job),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 9,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: colorScheme.outlineVariant.withValues(alpha: 0.7),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.insights_rounded,
+                      size: 16,
+                      color: colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Culture Scorecard • ${scorecard.formattedOverallRating}/5.0 (${scorecard.verifiedReviewCount} reviews)',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: colorScheme.onSurface,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            'Velocity ${scorecard.engineeringVelocity.toStringAsFixed(1)} • WLB ${scorecard.workLifeBalance.toStringAsFixed(1)} • Comp ${scorecard.formattedCompensationRating}',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Insights',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 16,
+                      color: colorScheme.primary,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
           const SizedBox(height: 14),

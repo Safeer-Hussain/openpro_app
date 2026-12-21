@@ -15,6 +15,7 @@ import '../../data/repositories/job_repository.dart';
 import '../../data/repositories/notification_repository.dart';
 import '../../data/repositories/portfolio_repository.dart';
 import '../../data/repositories/profile_repository.dart';
+import '../../data/repositories/scorecard_repository.dart';
 import '../../data/repositories/skill_repository.dart';
 import '../../data/repositories/social_repository.dart';
 
@@ -70,6 +71,9 @@ Future<void> setupServiceLocator() async {
 
   final portfolioRepo = PortfolioRepository(database: database);
   sl.registerSingleton<PortfolioRepository>(portfolioRepo);
+
+  final scorecardRepo = ScorecardRepository(database: database);
+  sl.registerSingleton<ScorecardRepository>(scorecardRepo);
 
   final aiRepo = AiAssistantRepository(
     database: database,
